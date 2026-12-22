@@ -23,7 +23,7 @@ category = col1.selectbox("Category", sorted(places["category"].unique()), index
 measures = sorted(places[places["category"] == category]["measure"].unique())
 measure = col2.selectbox("Measure", measures, index=measures.index("Obesity") if "Obesity" in measures else 0)
 
-#Chosen measure, U.S. and state
+#Get chosen measure for U.S. and state
 national = places[places["measure"] == measure]
 selected = national[national["state_name"] == state].copy()
 state_counties = len(set(places[places["state_name"] == state]["fips"]))
@@ -69,7 +69,7 @@ if len(selected) > 0:
     st.altair_chart(histogram, width="stretch")
 
     st.subheader("County map")
-    #Orange above U.S. county median, blue at/below
+    #Color orange above U.S. county median, blue at/below
     selected["color"] = "#4e79a7"
     selected.loc[selected["value"] > us_median, "color"] = "#f28e2b"
     st.map(selected, latitude="lat", longitude="lon", color="color", size=4000)
@@ -86,7 +86,7 @@ outcomes = sorted(outcomes["measure"].unique())
 outcome = col2.selectbox("Health outcome", outcomes, index=outcomes.index("Diabetes"))
 scope = st.radio("Counties to include", [f"{state} only", "All states"], horizontal=True)
 
-#Measures side by side, one row per county
+#Put both measures side by side, one row per county
 pair = places[places["measure"].isin([need, outcome])]
 if scope != "All states":
     pair = pair[pair["state_name"] == state]

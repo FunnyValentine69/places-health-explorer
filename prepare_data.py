@@ -11,7 +11,7 @@ if not os.path.exists(RAW_FILE):
     print("Downloading raw data from data.cdc.gov...")
     pd.read_csv(RAW_URL, dtype={"LocationID": str}, thousands=",", low_memory=False).to_csv(RAW_FILE, index=False)
 
-#Load raw data, FIPS codes as text
+#Read raw data file in, FIPS codes as text
 raw = pd.read_csv(RAW_FILE, dtype={"LocationID": str}, low_memory=False)
 print("Raw shape:", raw.shape)
 
@@ -27,23 +27,23 @@ print(raw["Category"].value_counts())
 print("\nFootnotes:")
 print(raw["Data_Value_Footnote"].value_counts())
 
-#County rows only, drop US summary row
+#Drop US summary row, keep county rows
 counties = raw[raw["StateAbbr"] != "US"]
 states = set(counties["StateAbbr"])
 
-#States with no 2023 measures
+#Find states with no 2023 measures
 states_2023 = set(counties[counties["Year"] == 2023]["StateAbbr"])
 print("\nStates missing all 2023 measures:", sorted([s for s in states if s not in states_2023]))
 
-#States with no social needs measures
+#Find states with no social needs measures
 social_states = set(counties[counties["Category"] == "Health-Related Social Needs"]["StateAbbr"])
 print("States and DC with social needs measures:", len(social_states), "of", len(states))
 print("Missing social needs:", sorted([s for s in states if s not in social_states]))
 
-#Age-adjusted prevalence, accounts for age differences between counties
+#Keep age-adjusted rows only (counties differ in age)
 clean = counties[counties["DataValueTypeID"] == "AgeAdjPrv"]
 
-#Keep app columns, short names
+#Keep columns for app, shorten names
 clean = clean[["StateAbbr", "StateDesc", "LocationName", "LocationID", "Category",
                "MeasureId", "Short_Question_Text", "Measure", "Year", "Data_Value",
                "Low_Confidence_Limit", "High_Confidence_Limit", "TotalPop18plus", "Geolocation"]]
@@ -59,7 +59,7 @@ clean["lat"] = [round(float(point[1]), 4) for point in points]
 clean["lon"] = [round(float(point[0]), 4) for point in points]
 del(clean["location"])
 
-#Rename insurance measure: higher = more uninsured
+#Rename insurance measure (counts uninsured adults)
 clean["measure"] = clean["measure"].replace("Health Insurance", "Lack of Health Insurance")
 
 #Label independent cities sharing a county name
@@ -73,7 +73,7 @@ print("\nClean shape:", clean.shape)
 print("Counties:", len(set(clean["fips"])), "States:", len(set(clean["state"])), "Measures:", len(set(clean["measure"])))
 print("Duplicate county names left:", len(set(clean["fips"])) - len(set(clean["state"] + clean["county"])))
 
-#Quick analysis: adult obesity across counties
+#Summarize adult obesity across counties
 print("\nAdult obesity (age-adjusted %):")
 print(clean[clean["measure_id"] == "OBESITY"]["value"].describe())
 
