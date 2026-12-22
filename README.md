@@ -14,7 +14,7 @@ Live app: https://places-health-explorer.streamlit.app
 - Source: [CDC PLACES: Local Data for Better Health, County Data, 2025 release](https://data.cdc.gov/d/swc5-untb)
   (data.cdc.gov, dataset id swc5-untb). Public, aggregate county estimates modeled from the
   BRFSS survey. No individual patient records.
-- The app uses age-adjusted prevalence, which CDC recommends for comparing counties
+- The app uses age-adjusted prevalence, which CDC says can be used for comparing counties
   ([PLACES: Using the Data](https://www.cdc.gov/places/faqs/using-data/index.html)).
 - Known gaps, shown in the app: Kentucky and Pennsylvania counties have no 2023 estimates
   (only five 2022 measures), and social needs measures cover 39 states and DC.

@@ -26,7 +26,7 @@ measure = col2.selectbox("Measure", measures, index=measures.index("Obesity") if
 #Chosen measure, U.S. and state
 national = places[places["measure"] == measure]
 selected = national[national["state_name"] == state]
-state_counties = places[places["state_name"] == state]["fips"].nunique()
+state_counties = len(set(places[places["state_name"] == state]["fips"]))
 us_median = national["value"].median()
 
 #Warn if state counties missing estimates
@@ -70,8 +70,9 @@ if len(selected) > 0:
 
     st.subheader("County map")
     #Orange above U.S. county median, blue at/below
-    map_data = selected.assign(color=selected["value"].gt(us_median).map({True: "#f28e2b", False: "#4e79a7"}))
-    st.map(map_data, latitude="lat", longitude="lon", color="color", size=4000)
+    selected["color"] = "#4e79a7"
+    selected.loc[selected["value"] > us_median, "color"] = "#f28e2b"
+    st.map(selected, latitude="lat", longitude="lon", color="color", size=4000)
     st.caption(f"Orange: above the U.S. county median ({us_median:.1f}%). Blue: at or below it.")
 
 st.subheader("Social needs and health outcomes")
