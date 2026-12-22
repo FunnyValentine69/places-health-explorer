@@ -111,9 +111,9 @@ else:
     st.altair_chart(scatter, width="stretch")
     col1, col2 = st.columns(2)
     col1.metric("Counties", len(pair))
-    col2.metric("Correlation (Pearson r)", f"{pair['need'].corr(pair['outcome']):.2f}")
+    col2.metric("Correlation (r)", f"{pair['need'].corr(pair['outcome']):.2f}")
     st.caption("Correlation does not mean causation. These are county estimates, so they do not "
-               "describe individual people. PLACES estimates every measure from the same inputs (age, sex, "
+               "describe individual people. PLACES estimates each measure from some or all of the same inputs (age, sex, "
                "race and ethnicity, education, and county poverty), which can make correlations look stronger.")
 
 with st.expander("Show the data"):
