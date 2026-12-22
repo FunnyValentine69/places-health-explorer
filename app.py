@@ -25,7 +25,7 @@ measure = col2.selectbox("Measure", measures, index=measures.index("Obesity") if
 
 #Chosen measure, U.S. and state
 national = places[places["measure"] == measure]
-selected = national[national["state_name"] == state]
+selected = national[national["state_name"] == state].copy()
 state_counties = len(set(places[places["state_name"] == state]["fips"]))
 us_median = national["value"].median()
 
