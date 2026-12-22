@@ -4,12 +4,12 @@ import pandas as pd
 
 RAW_FILE = "data/PLACES_County_2025.csv"
 CLEAN_FILE = "data/places_county_clean.csv"
-RAW_URL = "https://data.cdc.gov/api/views/swc5-untb/rows.csv?accessType=DOWNLOAD"
+RAW_URL = "https://data.cdc.gov/api/v3/views/swc5-untb/export.csv?accessType=DOWNLOAD"
 
 #Download raw CDC file if missing
 if not os.path.exists(RAW_FILE):
     print("Downloading raw data from data.cdc.gov...")
-    pd.read_csv(RAW_URL, dtype={"LocationID": str}, low_memory=False).to_csv(RAW_FILE, index=False)
+    pd.read_csv(RAW_URL, dtype={"LocationID": str}, thousands=",", low_memory=False).to_csv(RAW_FILE, index=False)
 
 #Load raw data, FIPS codes as text
 raw = pd.read_csv(RAW_FILE, dtype={"LocationID": str}, low_memory=False)
